@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sudhanva HP · Application Engineer</title>
+  <meta name="description" content="Sudhanva HP, Application Engineer at APMS.ai in Bengaluru. Mobile apps, computer vision and robots, told as a small planet you can walk around.">
+  <meta name="theme-color" content="#f8f4ec">
+  <link rel="canonical" href="https://sudhanva-world.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sudhanva-world.netlify.app/">
+  <meta property="og:site_name" content="Sudhanva HP">
+  <meta property="og:image" content="https://sudhanva-world.netlify.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hi, I'm Sudhanva: a small clay planet you can walk around">
+  <meta property="og:title" content="Sudhanva HP · Application Engineer">
+  <meta property="og:description" content="Mobile apps, computer vision and robots, told as a small planet you can walk around.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sudhanva-world.netlify.app/og-image.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23c14e2a'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='800' font-size='38' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/world.css">
+</head>
+<body class="is-loading">
+  <a class="skip" href="newspaper.html">Skip to the résumé</a>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark"><span class="mono-mark">S</span>Sudhanva HP</div>
+    <div class="loader-bar"></div>
+    <p class="loader-text">Putting the kettle on<span id="loaderPct"></span></p>
+  </div>
+
+  <!-- Intro (orbit view) -->
+  <section class="intro" id="intro" aria-labelledby="introTitle">
+    <p class="intro-kicker" id="introKicker"></p>
+    <h1 class="intro-title" id="introTitle"></h1>
+    <p class="intro-sub" id="introSub"></p>
+    <div class="intro-actions">
+      <button class="btn btn-primary" id="exploreBtn" type="button">Start walking <span class="arr" aria-hidden="true">→</span></button>
+      <a class="btn btn-ghost" href="newspaper.html">Read my résumé</a>
+    </div>
+  </section>
+
+  <!-- Chapter labels on the map (projected from 3D) -->
+  <div class="pins" id="pins"></div>
+
+  <!-- Header -->
+  <header class="hud-top" id="hudTop">
+    <button class="brand paper" id="brandBtn" type="button" aria-label="Back to the start">
+      <span class="mono-mark" id="brandMark">S</span>
+      <span class="brand-text"><strong id="brandName"></strong><small id="brandRole"></small></span>
+    </button>
+    <div class="hud-actions">
+      <button class="icon-btn paper" id="mapBtn" type="button" aria-label="Map of all chapters" title="Map">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+      </button>
+      <button class="icon-btn paper" id="contactBtn" type="button" aria-label="Contact" title="Contact">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+      </button>
+      <a class="icon-btn paper" href="newspaper.html" aria-label="Résumé" title="Résumé">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <nav class="dock paper" id="dock" aria-label="Chapters"></nav>
+
+  <div class="hint paper" id="hint" role="status"></div>
+  <button class="prompt paper" id="prompt" type="button"></button>
+
+  <div class="joy" id="joy" aria-hidden="true"><span class="joy-knob"></span></div>
+
+  <aside class="card paper" id="card" role="dialog" aria-modal="false" aria-labelledby="cardTitle" hidden>
+    <button class="card-close" id="cardClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="card-body" id="cardBody"></div>
+    <footer class="card-foot">
+      <button class="btn btn-ghost btn-sm" id="cardPrev" type="button"><span class="arr" aria-hidden="true">←</span> <span id="cardPrevName"></span></button>
+      <button class="btn btn-primary btn-sm" id="cardNext" type="button"><span id="cardNextName"></span> <span class="arr" aria-hidden="true">→</span></button>
+    </footer>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="bubble" id="bubble" aria-live="polite"><div class="bubble-in" id="bubbleText"></div></div>
+
+  <noscript><p class="noscript">This portfolio needs JavaScript. <a href="newspaper.html">Read the résumé instead</a>.</p></noscript>
+
+  <script src="js/content.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+  <script src="js/vendor/GLTFLoader.js"></script>
+  <script src="js/avatar-model.js"></script>
+  <script src="js/avatar.js"></script>
+  <script src="js/world.js"></script>
+</body>
+</html>
